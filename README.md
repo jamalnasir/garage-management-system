@@ -22,6 +22,7 @@ Built with Laravel 13, MySQL 9 and Tailwind CSS. Runs in Docker.
 - [Configuration](#configuration)
 - [Containers](#containers)
 - [Project layout](#project-layout)
+- [Community](#community)
 
 ## What it does
 
@@ -433,6 +434,19 @@ database/migrations   The database schema
 docker/               nginx and PHP configuration for the containers
 tests/Feature         Tests for each area of the application
 ```
+
+## Community
+
+This is a community project and help is welcome, from garages as much as from
+developers.
+
+- [Contributing](CONTRIBUTING.md): how to report a bug, suggest a feature or
+  send a change.
+- [Code of conduct](CODE_OF_CONDUCT.md): how we treat each other.
+- [Security](SECURITY.md): how to report a vulnerability in private, and how
+  to run the system safely.
+- [Accessibility](ACCESSIBILITY.md): what we aim for, what is missing, and a
+  checklist for changes to a screen.
 
 ## License
 
