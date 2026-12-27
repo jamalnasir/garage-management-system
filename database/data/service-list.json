@@ -1,0 +1,19 @@
+{
+    "General maintenance": ["Oil change", "Filter replacement", "Fluid replacement", "Periodic service"],
+    "Engine repair": ["Engine diagnostics", "Engine overhaul", "Timing belt replacement", "Gasket replacement"],
+    "Transmission": ["Automatic transmission repair", "Manual transmission repair", "Clutch replacement", "Gearbox service"],
+    "Electrical": ["Battery replacement", "Alternator repair", "Starter motor repair", "Wiring repair"],
+    "Air conditioning": ["Air conditioning gas refill", "Air conditioning compressor repair", "Air conditioning leak detection", "Air conditioning service"],
+    "Brake system": ["Brake pad replacement", "Brake disc replacement", "Brake fluid change", "ABS diagnostics"],
+    "Suspension": ["Shock absorber replacement", "Suspension arm replacement", "Steering system repair"],
+    "Tyres and wheels": ["Tyre replacement", "Puncture repair", "Wheel balancing", "Wheel alignment"],
+    "Cooling system": ["Radiator repair", "Water pump replacement", "Coolant flush"],
+    "Fuel system": ["Fuel injector cleaning", "Fuel pump replacement", "Fuel system diagnostics"],
+    "Body repair": ["Dent removal", "Accident repair", "Panel replacement", "Welding"],
+    "Painting": ["Full vehicle painting", "Scratch removal", "Paint restoration"],
+    "Vehicle detailing": ["Interior cleaning", "Polishing", "Ceramic coating", "Paint protection film"],
+    "Vehicle inspection": ["Pre-purchase inspection", "Safety inspection", "Computer diagnostics"],
+    "Hybrid and electric vehicles": ["Hybrid battery diagnostics", "Electric motor service", "Charging system maintenance"],
+    "Roadside assistance": ["Vehicle towing", "Battery jump-start", "Emergency breakdown assistance"],
+    "Accessories": ["Parking sensor installation", "Camera installation", "Audio system installation", "Accessory installation"]
+}

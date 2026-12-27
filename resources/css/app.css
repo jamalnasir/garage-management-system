@@ -1,0 +1,474 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow Semi Condensed', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #17212b;
+    --color-ink-soft: #526070;
+    --color-bench: #eceef0;
+    --color-paper: #ffffff;
+    --color-line: #d3d9df;
+    --color-petrol: #0e5a66;
+    --color-petrol-dark: #0a444d;
+    --color-hivis: #f2b705;
+    --color-rust: #b4412b;
+}
+
+@layer base {
+    body {
+        @apply bg-bench text-ink antialiased;
+    }
+
+    h1,
+    h2 {
+        font-family: var(--font-display);
+        font-weight: 600;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-petrol);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent px-3.5 py-2 text-sm font-medium whitespace-nowrap;
+    }
+
+    .btn:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    .btn[aria-busy='true'] {
+        @apply cursor-progress opacity-70;
+    }
+
+    .btn-primary {
+        @apply bg-petrol text-white hover:bg-petrol-dark;
+    }
+
+    .btn-plain {
+        @apply border-line bg-paper text-ink hover:border-ink-soft;
+    }
+
+    .btn-danger {
+        @apply border-line bg-paper text-rust hover:border-rust;
+    }
+
+    .field-label {
+        @apply mb-1 block text-sm font-medium;
+    }
+
+    .field-hint {
+        @apply mt-1 text-sm text-ink-soft;
+    }
+
+    .field-error {
+        @apply mt-1 text-sm text-rust;
+    }
+
+    .input {
+        @apply block w-full rounded-md border border-line bg-paper px-3 py-2 text-base text-ink placeholder:text-ink-soft/60;
+    }
+
+    .input:focus {
+        @apply border-petrol outline-none;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-petrol) 18%, transparent);
+    }
+
+    /* Relative, so that visually hidden labels inside a scrolling table
+       stay inside it instead of widening the whole page on a phone. */
+    .sheet {
+        @apply relative rounded-lg border border-line bg-paper;
+    }
+
+    /* A grid column is otherwise as wide as its widest table, which pushes
+       the page sideways on a narrow screen. */
+    main .grid > * {
+        min-width: 0;
+    }
+
+    .list {
+        @apply w-full text-left text-[0.9375rem];
+    }
+
+    .list th {
+        @apply border-b border-line px-4 py-2.5 text-sm font-medium text-ink-soft;
+    }
+
+    .list td {
+        @apply border-b border-line px-4 py-3 align-middle;
+    }
+
+    .list tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .link {
+        @apply font-medium text-petrol underline-offset-2 hover:underline;
+    }
+
+    /* A registration is always shown the way it looks on the car. */
+    .plate {
+        font-family: var(--font-display);
+        @apply inline-block rounded border-[1.5px] border-ink bg-paper px-2 text-[0.95em] leading-[1.5] font-semibold tracking-[0.07em] whitespace-nowrap text-ink;
+    }
+
+    .status {
+        @apply inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap;
+    }
+
+    .status::before {
+        content: '';
+        @apply size-2 shrink-0 rounded-full;
+        background: var(--tone);
+    }
+
+    .tone-checked_in { --tone: #5b6b7a; }
+    .tone-diagnosing { --tone: #6c5aa6; }
+    .tone-awaiting_approval { --tone: #f2b705; }
+    .tone-awaiting_parts { --tone: #d0711a; }
+    .tone-in_progress { --tone: #0e5a66; }
+    .tone-quality_check { --tone: #3f6fb5; }
+    .tone-ready { --tone: #2e7d4f; }
+    .tone-delivered { --tone: #9aa5b1; }
+    .tone-cancelled { --tone: #b4412b; }
+
+    .board-column {
+        border-top: 3px solid var(--tone);
+    }
+
+    .board-column.is-target {
+        background: color-mix(in srgb, var(--tone) 10%, transparent);
+    }
+
+    .job-tile.is-dragging {
+        opacity: 0.45;
+    }
+
+    .hazard {
+        background: repeating-linear-gradient(-45deg, var(--color-hivis) 0 14px, var(--color-ink) 14px 28px);
+    }
+}
+
+@layer components {
+    .approval {
+        @apply inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap;
+    }
+
+    .approval::before {
+        content: '';
+        @apply size-2 shrink-0 rounded-full;
+        background: var(--tone);
+    }
+
+    .approval-pending { --tone: #f2b705; }
+    .approval-approved { --tone: #2e7d4f; }
+    .approval-declined { --tone: #9aa5b1; }
+
+    .amount {
+        @apply text-right whitespace-nowrap tabular-nums;
+    }
+}
+
+@layer components {
+    .rating {
+        @apply inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap;
+    }
+
+    .rating::before {
+        content: '';
+        @apply size-2.5 shrink-0 rounded-full;
+        background: var(--tone);
+    }
+
+    .rating-good { --tone: #2e7d4f; }
+    .rating-attention { --tone: #f2b705; }
+    .rating-critical { --tone: #b4412b; }
+
+    /* Three-way choice drawn as one control: the chosen segment fills in. */
+    .choice {
+        @apply inline-flex overflow-hidden rounded-md border border-line bg-paper text-sm font-medium;
+    }
+
+    .choice label {
+        @apply cursor-pointer border-l border-line px-3 py-1.5 first:border-l-0;
+    }
+
+    .choice input {
+        @apply sr-only;
+    }
+
+    .choice label:has(input:checked) {
+        @apply text-white;
+        background: var(--tone, var(--color-ink));
+    }
+
+    .choice label:has(input:focus-visible) {
+        outline: 2px solid var(--color-petrol);
+        outline-offset: -2px;
+    }
+
+    .choice .rating-attention:has(input:checked) {
+        @apply text-ink;
+    }
+
+    .thumb {
+        @apply size-20 rounded-md border border-line object-cover;
+    }
+}
+
+@layer components {
+    /* The main menu. On a phone it is a list behind the Menu button, with
+       each group's links shown under its heading. From tablet width up it
+       is a single row and the groups open as dropdowns. Without JavaScript
+       everything is simply shown. */
+    .main-nav {
+        @apply flex flex-col gap-0.5;
+    }
+
+    .nav-group-panel {
+        @apply mb-1 ml-3 flex flex-col gap-0.5 border-l border-white/15 pl-2;
+    }
+
+    .nav-item {
+        @apply block rounded-md px-2.5 py-2 text-[0.9375rem] text-white/75 hover:bg-white/6 hover:text-white;
+    }
+
+    .nav-item.is-active {
+        @apply bg-white/12 text-white;
+    }
+
+    .nav-item-hint {
+        @apply hidden;
+    }
+
+    .nav-group-caret {
+        @apply hidden;
+    }
+
+    .nav-group-button {
+        @apply pointer-events-none;
+    }
+
+    .nav-account {
+        @apply mt-2 border-t border-white/15 pt-2;
+    }
+
+    @media (width < 40rem) {
+        .js .main-nav {
+            display: none;
+        }
+
+        .js [data-site-header][data-menu-open] .main-nav {
+            display: flex;
+        }
+    }
+
+    @media (width >= 40rem) {
+        .main-nav {
+            @apply flex-row flex-wrap items-center;
+        }
+
+        .nav-group {
+            @apply relative;
+        }
+
+        .nav-group-button {
+            @apply pointer-events-auto w-auto;
+        }
+
+        .nav-group-caret {
+            @apply block transition-transform;
+        }
+
+        .nav-group[data-open] .nav-group-caret {
+            @apply rotate-180;
+        }
+
+        .nav-group-panel {
+            @apply absolute top-full left-0 z-30 mt-1.5 mb-0 ml-0 w-64 gap-0 rounded-lg border border-line bg-paper p-1.5 pl-1.5 text-ink;
+            box-shadow: 0 12px 28px -8px rgb(23 33 43 / 0.35);
+        }
+
+        .js .nav-group-panel {
+            display: none;
+        }
+
+        .js .nav-group[data-open] .nav-group-panel {
+            display: flex;
+        }
+
+        .nav-item {
+            @apply text-ink hover:bg-bench hover:text-ink;
+        }
+
+        .nav-item.is-active {
+            @apply bg-bench text-ink;
+            box-shadow: inset 3px 0 0 var(--color-petrol);
+        }
+
+        .nav-item-hint {
+            @apply block text-sm font-normal text-ink-soft;
+        }
+    }
+}
+
+@layer components {
+    /* The tab list down the side of a long page. */
+    .section-nav a {
+        @apply block rounded-md border-l-2 border-transparent px-3 py-1.5 text-[0.9375rem] text-ink-soft hover:text-ink;
+    }
+
+    .section-nav a[aria-selected='true'] {
+        @apply border-petrol bg-paper font-medium text-ink;
+    }
+
+    /* Sections reached by a jump link stop below the top of the window. */
+    .jump-target {
+        scroll-margin-top: 1.25rem;
+    }
+
+    .save-bar {
+        @apply sticky bottom-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-bench/95 px-4 py-3 sm:-mx-8 sm:px-8;
+        backdrop-filter: blur(6px);
+    }
+
+    .connection {
+        @apply inline-flex items-center gap-2 text-sm font-medium;
+    }
+
+    .connection::before {
+        content: '';
+        @apply size-2 shrink-0 rounded-full bg-ink-soft/40;
+    }
+
+    .connection.is-on::before {
+        background: #2e7d4f;
+    }
+
+    .trend-up { color: #256b43; }
+    .trend-down { color: var(--color-rust); }
+
+    .meter {
+        @apply h-2 overflow-hidden rounded-full bg-bench;
+    }
+
+    .meter > span {
+        @apply block h-full rounded-full bg-petrol;
+    }
+
+    .meter.is-over > span {
+        @apply bg-rust;
+    }
+
+    @media print {
+        [data-site-header],
+        .no-print {
+            display: none !important;
+        }
+
+        body {
+            background: #fff;
+        }
+
+        .sheet {
+            break-inside: avoid;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+    /* The stages of a job as a row of steps. Finished steps are filled,
+       the current one is ringed, and a line joins them. */
+    .steps {
+        @apply flex;
+    }
+
+    .step {
+        @apply relative flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center text-sm text-ink-soft;
+    }
+
+    .step::before {
+        content: '';
+        @apply absolute top-3.5 right-1/2 -z-0 h-0.5 w-full bg-line;
+    }
+
+    .step:first-child::before {
+        @apply hidden;
+    }
+
+    .step-marker {
+        @apply relative z-10 flex size-7 items-center justify-center rounded-full border-2 border-line bg-paper text-xs font-semibold text-ink-soft;
+    }
+
+    .step.is-done::before,
+    .step.is-current::before {
+        @apply bg-petrol;
+    }
+
+    .step.is-done .step-marker {
+        @apply border-petrol bg-petrol text-white;
+    }
+
+    .step.is-current {
+        @apply font-medium text-ink;
+    }
+
+    .step.is-current .step-marker {
+        @apply border-petrol text-petrol;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-petrol) 16%, transparent);
+    }
+
+    /* The tab list across the top of a long record; stays in view while scrolling. */
+    .jump-bar {
+        @apply sticky top-0 z-20 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-bench/95 px-4 py-2 sm:-mx-8 sm:px-8;
+        backdrop-filter: blur(6px);
+        scrollbar-width: none;
+    }
+
+    .jump-bar a {
+        @apply shrink-0 rounded-md px-3 py-1.5 text-[0.9375rem] font-medium whitespace-nowrap text-ink-soft hover:text-ink;
+    }
+
+    .jump-bar a[aria-selected='true'] {
+        @apply bg-paper text-ink;
+        box-shadow: inset 0 0 0 1px var(--color-line);
+    }
+
+    .jump-bar .hint {
+        @apply ml-1.5 font-normal text-ink-soft;
+    }
+
+    .jump-bar .hint.is-flagged {
+        @apply rounded bg-hivis px-1.5 font-medium text-ink;
+    }
+
+    .has-jump-bar .jump-target {
+        scroll-margin-top: 4rem;
+    }
+}
+
+@layer components {
+    /* Only the chosen tab's section is shown. Printing shows them all. */
+    [data-tab-panel][hidden] {
+        display: none !important;
+    }
+
+    @media print {
+        [data-tab-panel][hidden] {
+            display: block !important;
+        }
+    }
+}
