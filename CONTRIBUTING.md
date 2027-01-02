@@ -112,7 +112,7 @@ development data.
 - **Follow what is there.** The code is plain Laravel: one controller per
   screen or action, form requests for validation, enums for fixed lists,
   shared logic in `app/Support`. The
-  [project layout](README.md#project-layout) shows where things live.
+  [project layout](docs/development.md#project-layout) shows where things live.
 - **Style is whatever Pint produces.** Run it before you commit and do not
   argue with it. `.editorconfig` covers the rest: four spaces, LF line
   endings.
@@ -159,7 +159,7 @@ development data.
 - Do not send customer names, phone numbers or email addresses to an outside
   service unless that is the purpose of the feature, as with email and text
   messages. If a change sends anything new outside the server, say so in the
-  README.
+  documentation.
 
 ### Accessibility
 

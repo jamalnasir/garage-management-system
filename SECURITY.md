@@ -95,8 +95,8 @@ If you are not sure, report it anyway.
 
 ## If you run this for a garage
 
-The software can only be as safe as the server it runs on. The README's
-[Running it for real](README.md#running-it-for-real) section has the full
+The software can only be as safe as the server it runs on. The guide in
+[docs/production.md](docs/production.md) has the full
 steps. The ones that matter most:
 
 - **Use the production setup**, not the development one. It turns debugging
@@ -127,6 +127,6 @@ steps. The ones that matter most:
 By design, some data is sent to outside services when the owner sets them
 up: email through your SMTP provider, card payments through Stripe, text
 messages through Twilio, the VIN lookup through NHTSA, and the assistant
-through the AI provider the owner chooses. The README's
-[Optional services](README.md#optional-services) section says exactly what
+through the AI provider the owner chooses. The page
+[docs/optional-services.md](docs/optional-services.md) says exactly what
 each one receives. Anything sent beyond that is a bug we want to know about.

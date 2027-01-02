@@ -1,137 +1,94 @@
 # Garage Management System
 
-Workshop management for one auto repair garage. It replaces the paper job
-card: the front desk checks a vehicle in, the workshop moves it across a board
-as the work progresses, and the customer approves the estimate and pays from a
-link. Stock, purchasing, invoicing and reports are built around that flow.
+Workshop management for an auto repair garage. It replaces the paper job
+card: the front desk checks a vehicle in, the workshop moves it across a
+board as the work progresses, and the customer approves the estimate and
+pays from a link. Stock, purchasing, invoicing and reports are built around
+that flow.
 
-It is made for a single garage in any country. Currency, tax, time zone and
-document wording are settings, not code.
+Free and open source, made for a single garage in any country. Currency,
+tax, time zone and document wording are settings, not code.
 
-Built with Laravel 13, MySQL 9 and Tailwind CSS. Runs in Docker.
+![The workshop board: every vehicle in the garage, grouped by stage](docs/screenshots/board.png)
 
 ## Contents
 
-- [What it does](#what-it-does)
+- [Live demo](#live-demo)
+- [Screenshots](#screenshots)
+- [Key features](#key-features)
+- [Technology stack](#technology-stack)
 - [Getting started](#getting-started)
-- [Everyday commands](#everyday-commands)
-- [Optional services](#optional-services): email, card payments, text
-  messages, the assistant, the vehicle list
-- [Running it for real](#running-it-for-real)
-- [Backups](#backups)
+- [Installation](#installation)
 - [Configuration](#configuration)
-- [Containers](#containers)
-- [Project layout](#project-layout)
-- [Community](#community)
+- [Usage examples](#usage-examples)
+- [Architecture](#architecture)
+- [Documentation](#documentation)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Licence](#licence)
+- [Support](#support)
 
-## What it does
+## Live demo
 
-### At the front desk and in the workshop
+There is no hosted demo yet. You can run your own in a few minutes with
+Docker, filled with sample customers, vehicles and jobs. See
+[Getting started](#getting-started).
 
-- **Today page.** What is waiting on someone: late jobs, vehicles ready for
-  collection, estimates without an answer, overdue invoices, low stock, open
-  complaints.
-- **Workshop board.** Every vehicle in the garage, grouped by stage from
-  checked in to ready for pickup. Drag a job to move it.
-- **Job cards.** The customer's complaint, the diagnosis, odometer, promised
-  time and technician, with a history of every change and note.
-- **Check-in report.** Fuel level, existing damage marked on a diagram,
-  photos and the customer's signature.
-- **Inspections and quality check.** Technicians rate each point of the
-  garage's checklist, with notes and photos. A final checklist must pass
-  before a job can be marked ready, unless the owner turns that rule off.
-- **Time clock.** Technicians start and stop a clock on each job, and the job
-  card shows time worked against hours sold.
-- **Appointments.** Book a vehicle in; the customer gets a confirmation and a
-  reminder the day before. On the day the booking becomes a job card.
+## Screenshots
 
-### Estimates, invoices and money
+All screenshots use the sample data that ships with the project.
 
-- **Estimates.** Price labour and parts, then email the estimate. The customer
-  opens a link, with no account, and approves or declines each line. Each
-  version sent is kept, with a validity date and a proforma invoice.
-- **Price list, packages and contracts.** Common jobs with a labour price,
-  hours and the parts they use. A package sells several for one price. A
-  maintenance contract is paid once and covers a set number of visits.
-- **Invoices and payments.** Bill the approved lines with discount and tax.
-  Take deposits and part-payments, issue credit notes, email the PDF, and
-  chase overdue invoices by hand or on a schedule.
-- **Insurance claims.** The insurer is billed for the work less the excess and
-  the owner for the excess, as two linked invoices. A claim records its
-  assessor, its stage and the amount authorised.
-- **Warranty.** Services and parts carry a guarantee period. Work that comes
-  back is checked in against the original invoice, with its cause and any
-  claim on the supplier.
-- **Expenses and petty cash.** Costs by category with a receipt attached, and
-  a cash book with a running balance.
-- **Reports.** Sales, cost and profit for any period, profit by job and by
-  service, technician output, turnaround times, money owed, and a tax report.
-  Everything exports as CSV for an accountant.
+| | |
+|---|---|
+| ![Today page](docs/screenshots/today.png) | ![Job card](docs/screenshots/job-card.png) |
+| **Today.** What is waiting on someone: late jobs, vehicles to collect, estimates without an answer, overdue invoices, low stock. | **Job card.** The customer's complaint, the stage the job is at, check-in, inspection, estimate, time and history. |
+| ![Invoice](docs/screenshots/invoice.png) | ![Workshop board](docs/screenshots/board.png) |
+| **Invoice.** Part-payments, a PDF, and a link the customer can open and pay from without an account. | **Board.** Drag a job from one stage to the next. |
 
-### Customers
+## Key features
 
-- **Customers and vehicles.** Search by name, phone or registration. Each
-  vehicle keeps its service history.
-- **Fleets.** Company accounts with payment terms, a credit limit, an account
-  discount and order numbers. Vehicles carry a unit number and driver, and
-  each fleet has an overview of spend by vehicle.
-- **Complaints.** Recorded against a customer and closed with what was done.
-- **Service reminders.** Each delivered vehicle gets a next-service date, and
-  its owner is emailed as it approaches.
+- **Workshop board and job cards.** Every vehicle by stage, from checked in
+  to ready for pickup, with a history of every change.
+- **Check-in report.** Fuel level, damage marked on a diagram, photos and
+  the customer's signature.
+- **Estimates the customer approves online.** Each line approved or declined
+  from a link, with no account.
+- **Invoices and payments.** Deposits, part-payments, credit notes, PDF by
+  email, reminders for overdue invoices, and optional card payment.
+- **Appointments and online booking.** A public booking page, confirmations
+  and reminders.
+- **Customer portal.** Customers sign in with a one-time link to see their
+  vehicles, jobs, estimates and invoices.
+- **Parts, stock and purchasing.** Stock levels, barcode labels, stock
+  counts, purchase orders, deliveries and supplier bills.
+- **Planner, bays and technicians.** Plan jobs into bays, clock time on
+  jobs, and compare hours worked with hours billed.
+- **Fleets, insurance claims, warranty and maintenance contracts.**
+- **Reports.** Sales, profit, turnaround, money owed and tax, with CSV
+  export for an accountant.
+- **Roles, audit log, two-step sign-in and nightly backups.**
+- **Works in any country.** Currency, tax and wording are settings.
+- **Optional assistant.** Suggests work for a complaint and drafts text for
+  staff to approve, using an AI provider of your choice or a model on your
+  own machine.
 
-### What customers see
+The full list is in [docs/features.md](docs/features.md).
 
-- **Online booking.** A public page where customers ask for a time. Nothing
-  is booked until the front desk accepts.
-- **Estimate and invoice pages.** Opened from a link, with online card payment
-  when Stripe is set up.
-- **Customer portal.** Customers sign in with a one-time link, with no
-  password, to see their vehicles, jobs, estimates and invoices, ask for an
-  appointment and send a complaint.
-- **Text updates.** SMS or WhatsApp when a vehicle is checked in, when the
-  estimate is ready and when it is ready for pickup.
+## Technology stack
 
-### Parts and purchasing
+| Part           | Technology                                             |
+|----------------|--------------------------------------------------------|
+| Application    | PHP 8.6, Laravel 13                                    |
+| Database       | MySQL 9                                                |
+| Screens        | Blade templates, Tailwind CSS 4, small plain scripts   |
+| Build          | Vite                                                   |
+| Web server     | nginx                                                  |
+| Runs in        | Docker with Compose                                    |
+| Tests          | PHPUnit, with Laravel Pint for code style              |
+| Optional       | Stripe (cards), Twilio (SMS and WhatsApp), SMTP email, an AI provider |
 
-- **Parts and stock.** A catalogue with quantity on hand, cost and selling
-  price, manufacturer numbers and barcode labels. Every movement is kept, low
-  stock is flagged, and a stock count page checks the shelf against the
-  records.
-- **Purchasing.** Raise purchase orders, record deliveries against them, pay
-  supplier bills in full or in parts, and send parts back.
-
-### Running the workshop
-
-- **Planner and bays.** Jobs and appointments are planned into a bay for a
-  start time and a number of hours. The planner shows how full each day is
-  against the hours the technicians can work.
-- **Technicians.** Skills, attendance, weekly timesheets, and a comparison of
-  hours at work, hours on jobs and hours billed. Optional commission on
-  labour.
-- **Equipment.** Lifts and tools with their service and calibration dates.
-
-### For the owner
-
-- **Settings for any country.** Name, logo, currency, time zone, tax name and
-  rate, whether prices include tax, and the wording on invoices.
-- **Staff roles.**
-
-  | Role            | Can do                                                         |
-  |-----------------|----------------------------------------------------------------|
-  | Owner           | Everything, plus reports, staff, settings, cancelling invoices |
-  | Service advisor | Customers, job cards, estimates, invoices, parts and stock     |
-  | Technician      | See the board; move, annotate and take parts for their jobs    |
-  | Parts and stock | Parts, stock counts, orders, deliveries and suppliers only     |
-
-  The owner can also let a service advisor see reports.
-- **Audit log.** Who added, changed or removed payments, invoices, prices,
-  customers, staff and settings, with the values before and after.
-- **Two-step sign-in.** Any member of staff can protect their account with a
-  code from an authenticator app.
-- **Backups.** The database and uploaded files are backed up every night.
-- **Assistant.** Optional. Suggests work for a complaint, explains an estimate
-  in plain words and drafts replies to complaints, using an AI provider of
-  your choice. Staff approve everything it writes.
+There is no JavaScript framework. Pages are ordinary HTML that work without
+scripts.
 
 ## Getting started
 
@@ -139,7 +96,7 @@ You need [Docker](https://docs.docker.com/get-docker/) with Compose. Nothing
 else has to be installed on your machine.
 
 ```sh
-git clone <repository-url> garage
+git clone https://github.com/jamalnasir/garage-management-system.git garage
 cd garage
 docker compose up -d
 ```
@@ -164,169 +121,16 @@ Open <http://localhost:8080> and sign in:
 | Technician      | `tech1@garage.test`   | `password` |
 | Parts and stock | `parts@garage.test`   | `password` |
 
-The sample accounts are for trying it out. For a real garage, skip the seeder
-and create the first owner yourself:
+The sample accounts are for trying it out. Never load them on a system a
+garage uses.
 
-```sh
-docker compose exec app php artisan garage:create-owner
-```
+Problems on Linux, or behind a network that inspects HTTPS? See the setup
+notes in [docs/development.md](docs/development.md#setup-notes).
 
-### Linux hosts
+## Installation
 
-Files created inside the container should belong to your user. Add your user
-and group id to `.env` before the first start:
-
-```sh
-echo "HOST_UID=$(id -u)" >> .env
-echo "HOST_GID=$(id -g)" >> .env
-```
-
-### Networks that inspect HTTPS
-
-If the image build fails with a certificate error, a proxy or antivirus on your
-network is re-signing HTTPS traffic. Copy its root certificate into
-`docker/certs/` as a `.crt` file and build again. Files in that directory are
-ignored by git.
-
-## Everyday commands
-
-```sh
-docker compose exec app php artisan test           # run the test suite
-docker compose exec app vendor/bin/pint            # fix code style
-docker compose exec app php artisan migrate        # apply new migrations
-docker compose exec app php artisan tinker         # poke at the data
-docker compose exec app php artisan garage:backup  # back up now
-docker compose logs -f app                         # follow the PHP logs
-docker compose down                                # stop everything
-docker compose down -v                             # stop and delete the database
-```
-
-## Optional services
-
-Everything below is off or harmless until you set it up. Keys go in `.env`;
-nothing sensitive is entered in the application itself.
-
-### Email
-
-Estimates, invoices, reminders and sign-in links are sent over SMTP. The
-defaults in `.env.example` point at a mail catcher listening on port 1025 of
-the host machine, so nothing leaves your computer during development. Any
-catcher works, for example MailCatch or Mailpit. `MAIL_USERNAME` only names
-the inbox inside the catcher.
-
-For real delivery, set the `MAIL_*` variables to your provider's SMTP details.
-
-Reminders are sent every morning at 09:00 by the `scheduler` container. To
-send them now:
-
-```sh
-docker compose exec app php artisan garage:send-reminders
-```
-
-### Online payments
-
-Card payments use [Stripe Checkout](https://stripe.com/payments/checkout).
-They are off until two values are set in `.env`:
-
-| Variable                | Where to find it                                       |
-|-------------------------|--------------------------------------------------------|
-| `STRIPE_SECRET`         | Stripe dashboard, Developers, API keys                 |
-| `STRIPE_WEBHOOK_SECRET` | Stripe dashboard, Developers, Webhooks, signing secret |
-
-Add a webhook endpoint in Stripe pointing at `https://your-domain/webhooks/stripe`
-and subscribe it to `checkout.session.completed`. When a customer pays, Stripe
-calls that address and the payment is recorded against the invoice. Start with
-Stripe's test-mode keys.
-
-On a development machine Stripe cannot reach `localhost`. Use the Stripe CLI
-to forward events: `stripe listen --forward-to localhost:8080/webhooks/stripe`.
-
-### Text messages
-
-Automatic texts go through [Twilio](https://www.twilio.com). Set these in
-`.env`, then choose SMS or WhatsApp under Settings, Messages to customers:
-
-| Variable               | Meaning                                    |
-|------------------------|--------------------------------------------|
-| `TWILIO_SID`           | Account SID                                |
-| `TWILIO_TOKEN`         | Auth token                                 |
-| `TWILIO_FROM`          | Your Twilio number, for SMS                |
-| `TWILIO_WHATSAPP_FROM` | Your WhatsApp-enabled sender, for WhatsApp |
-
-SMS needs nothing else. WhatsApp only lets a business open a conversation
-with wording it has had approved, so each message needs a template created in
-Twilio and its id (starting `HX`) set in `.env`. The templates receive these
-variables, in order:
-
-| Variable in `.env`                   | Sent when           | Template variables                        |
-|--------------------------------------|---------------------|-------------------------------------------|
-| `TWILIO_WHATSAPP_CHECKED_IN`         | Vehicle checked in  | garage, vehicle, registration, job number |
-| `TWILIO_WHATSAPP_ESTIMATE_READY`     | Estimate sent       | garage, vehicle, link                     |
-| `TWILIO_WHATSAPP_READY`              | Ready, not invoiced | garage, vehicle, registration             |
-| `TWILIO_WHATSAPP_READY_WITH_INVOICE` | Ready, invoiced     | garage, vehicle, registration, link       |
-| `TWILIO_WHATSAPP_REVIEW`             | Day after delivery  | garage, review link                       |
-
-Customer phone numbers must include the country code, or the garage's calling
-code must be set in Settings. Customers can be opted out one by one.
-
-### Assistant
-
-The assistant is off until the owner chooses a provider under Settings,
-Assistant, and the key for that provider is set in `.env`:
-
-| Provider           | Set in `.env`                                        | Model                                       |
-|--------------------|------------------------------------------------------|---------------------------------------------|
-| Anthropic (Claude) | `ANTHROPIC_API_KEY`                                  | `claude-opus-5-6` unless another is entered |
-| OpenAI             | `OPENAI_API_KEY`                                     | enter a model name in Settings              |
-| DeepSeek           | `DEEPSEEK_API_KEY`                                   | `deepseek-chat` unless another is entered   |
-| Another service    | `AI_CUSTOM_URL`, and `AI_CUSTOM_KEY` if it needs one | enter a model name in Settings              |
-
-The last row covers any service that accepts OpenAI's chat format, which
-includes a model run on your own machine. With Ollama on the Docker host, for
-example, set `AI_CUSTOM_URL=http://host.docker.internal:11434/v1` and leave
-the key empty.
-
-What it does, and what it sends:
-
-- **Suggested work.** On a job card's estimate, it matches the complaint to
-  services on the price list. It is sent the complaint, the diagnosis, the
-  vehicle's make, model, year and odometer, and the names of the services.
-- **Plain-words explanation.** It drafts a few sentences explaining the
-  estimate. Staff edit and save it, and only the saved text reaches the
-  customer.
-- **Complaint replies.** It drafts a reply for staff to copy, edit and send.
-
-The name, phone number and email address on a customer's record are never
-sent. Free text is sent exactly as typed, so a phone number someone wrote
-into a complaint would reach the provider. Each request is counted, and the Settings page shows the month's use, because
-providers charge for it. With a provider other than your own machine, the
-text above leaves your server, so check that provider's terms first.
-
-### Vehicle list
-
-The makes and models offered on the vehicle form come from a list shipped
-with the application, about 60 makes and 700 models, loaded by
-`garage:import-vehicles`. The same command can add models from the public
-vehicle database of the US road-safety agency,
-[NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/), which is free to use and mostly
-covers vehicles sold in North America:
-
-```sh
-docker compose exec app php artisan garage:import-vehicles --nhtsa
-```
-
-The VIN lookup on the vehicle form uses the same service, so the VIN being
-looked up is sent to NHTSA. Nothing else about the vehicle or its owner is.
-
-Engine versions are not part of either source. Add the ones you see often
-under Set up, Vehicle list. Complete engine-level data for every market is
-only available from licensed catalogues such as TecDoc.
-
-## Running it for real
-
-The setup above is for development. For a garage to use the system, build the
-production images, which have the assets compiled, debugging off and the code
-cached:
+The setup above is for development. For a garage to use the system, build
+the production images, which have the assets compiled and debugging off:
 
 ```sh
 cp .env.production.example .env.production      # then fill it in
@@ -334,44 +138,18 @@ docker compose -f compose.production.yaml --env-file .env.production build
 docker compose -f compose.production.yaml --env-file .env.production run --rm app php artisan key:generate --show
 ```
 
-Put the key that prints into `APP_KEY` in `.env.production`, then start it and
-create the owner's account:
+Put the key that prints into `APP_KEY` in `.env.production`, then start it
+and create the owner's account:
 
 ```sh
 docker compose -f compose.production.yaml --env-file .env.production up -d
 docker compose -f compose.production.yaml --env-file .env.production exec app php artisan garage:create-owner
 ```
 
-Before the garage relies on it:
-
-- **Put HTTPS in front.** The web server listens on port 80 without
-  encryption. Use a reverse proxy that handles certificates, such as Caddy,
-  Traefik or nginx, and set `APP_URL` to the `https://` address.
-- **Keep `.env.production` out of version control.** It holds the application
-  key and passwords.
-- **Store a copy of `APP_KEY` somewhere safe.** Without it, two-step sign-in
-  secrets cannot be read.
-- **Copy backups off the server.** See below.
-
-Database migrations run each time the `app` container starts.
-
-## Backups
-
-A backup is made every night at 02:00 and kept for 14 days
-(`GARAGE_BACKUP_KEEP_DAYS`). Each one is two files in `storage/app/backups`:
-the database as compressed SQL, and the uploaded photos, receipts and logo as
-an archive. The owner can make one at any time and download them under
-Set up, Backups.
-
-The backups sit on the same server as the data, so copy them elsewhere
-regularly. To put one back, with the application stopped:
-
-```sh
-gunzip -c garage-2027-01-31-020000-database.sql.gz | docker compose exec -T db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"'
-docker compose exec -T app tar -xzf - -C storage/app/private < garage-2027-01-31-020000-files.tar.gz
-```
-
-Restoring replaces everything in the database with what was in the backup.
+Before the garage relies on it, put HTTPS in front, keep a copy of `APP_KEY`
+somewhere safe and copy the backups off the server. The full steps are in
+[docs/production.md](docs/production.md), and the safety checklist is in
+[SECURITY.md](SECURITY.md#if-you-run-this-for-a-garage).
 
 ## Configuration
 
@@ -392,62 +170,112 @@ documents:
 | `GARAGE_PURCHASE_ORDER_PREFIX` | `PO`    | Purchase orders                   |
 | `GARAGE_CONTRACT_PREFIX`       | `MC`    | Maintenance contracts             |
 
-## Containers
+Email, card payments, text messages and the assistant are off until their
+keys are set in `.env`. Each one is explained in
+[docs/optional-services.md](docs/optional-services.md).
 
-The development setup runs five containers:
+## Usage examples
 
-| Service     | Image                | Purpose                                      | Host port |
-|-------------|----------------------|----------------------------------------------|-----------|
-| `app`       | PHP 8.6 FPM (Alpine) | Runs the Laravel application                 |           |
-| `web`       | nginx                | Serves `public/` and passes requests to PHP  | 8080      |
-| `db`        | MySQL 9.7            | Database                                     | 33060     |
-| `scheduler` | PHP 8.6 CLI          | Sends daily reminders, makes nightly backups |           |
-| `vite`      | Node LTS             | Builds CSS and JS with hot reload            | 5173      |
+### One job, from arrival to payment
 
-Ports can be changed in `.env` (`APP_PORT`, `FORWARD_DB_PORT`, `VITE_PORT`).
+1. **Check in.** The service advisor chooses **Check in a vehicle**, picks
+   the customer and vehicle, and writes down the complaint. On the check-in
+   report they record fuel, existing damage and photos, and the customer
+   signs.
+2. **Diagnose.** The technician moves the job to **Diagnosis** on the board,
+   starts the clock and records what they found.
+3. **Estimate.** The advisor adds labour and parts from the price list and
+   emails the estimate. The job waits under **Waiting for approval**.
+4. **Approve.** The customer opens the link and approves or declines each
+   line. No account is needed.
+5. **Work.** The technician does the approved work, takes parts from stock
+   and runs the quality check. The job moves to **Ready for pickup** and the
+   customer is told.
+6. **Invoice and pay.** The advisor issues the invoice. The customer pays at
+   the desk or from the link, and the job is handed over.
 
-Composer and npm packages are kept in Docker volumes instead of the project
-folder, because reading thousands of small files through a host mount is slow
-on Windows and macOS. If your editor needs `vendor/` for autocompletion, copy
-it out once with `docker compose cp app:/var/www/html/vendor ./vendor`.
+### Everyday commands
 
-The production setup in `compose.production.yaml` has no `vite` container:
-the assets are compiled into the image.
-
-## Project layout
-
-```
-app/Models            Customers, vehicles, job cards, invoices, parts and the rest
-app/Http/Controllers  One controller per screen or action
-app/Http/Requests     Form validation
-app/Support           Money, totals, reports, backups and other shared logic
-app/Enums             Roles, job statuses, payment methods and similar lists
-app/Mail              Emails to customers and suppliers
-app/Messaging         Text messages through Twilio
-app/Payments          Card payments through Stripe
-app/Ai                The assistant and its providers
-app/Policies          Who may work on a job card
-app/Console/Commands  Reminders, backups, the vehicle import, creating an owner
-resources/views       Blade templates
-resources/js          Small scripts: the board, tabs, menus, pickers
-database/migrations   The database schema
-docker/               nginx and PHP configuration for the containers
-tests/Feature         Tests for each area of the application
+```sh
+docker compose exec app php artisan garage:send-reminders   # send today's reminders now
+docker compose exec app php artisan garage:backup           # back up now
+docker compose exec app php artisan test                    # run the test suite
+docker compose down                                         # stop everything
 ```
 
-## Community
+More are listed in [docs/development.md](docs/development.md#everyday-commands).
 
-This is a community project and help is welcome, from garages as much as from
-developers.
+## Architecture
 
-- [Contributing](CONTRIBUTING.md): how to report a bug, suggest a feature or
-  send a change.
-- [Code of conduct](CODE_OF_CONDUCT.md): how we treat each other.
-- [Security](SECURITY.md): how to report a vulnerability in private, and how
-  to run the system safely.
-- [Accessibility](ACCESSIBILITY.md): what we aim for, what is missing, and a
-  checklist for changes to a screen.
+A single Laravel application that renders its pages on the server. There is
+no separate API or front-end application.
 
-## License
+```
+Browser ──> web (nginx) ──> app (PHP, Laravel) ──> db (MySQL)
+                                  │
+            scheduler ────────────┤   reminders at 09:00, backups at 02:00
+                                  │
+                                  └──> optional: SMTP, Stripe, Twilio, AI provider
+```
+
+- **Staff** sign in and work according to one of four roles: owner, service
+  advisor, technician, parts and stock.
+- **Customers** never need a password. They use signed links for estimates
+  and invoices, and a one-time sign-in link for the portal.
+- **Code** follows plain Laravel: one controller per screen or action, form
+  requests for validation, enums for fixed lists, shared logic in
+  `app/Support`.
+
+The containers and the project layout are described in
+[docs/development.md](docs/development.md#containers).
+
+## Documentation
+
+| Page | What it covers |
+|------|----------------|
+| [Features](docs/features.md) | Everything the system does, by area |
+| [Optional services](docs/optional-services.md) | Email, Stripe, Twilio, the assistant, the vehicle list, and what data each one receives |
+| [Running it for a garage](docs/production.md) | The production setup, backups and restoring |
+| [Development](docs/development.md) | Commands, containers, project layout |
+| [Contributing](CONTRIBUTING.md) | Reporting bugs, suggesting features, sending changes |
+| [Security](SECURITY.md) | Reporting a vulnerability in private, and running the system safely |
+| [Accessibility](ACCESSIBILITY.md) | What we aim for, what is missing, a checklist for screen changes |
+| [Code of conduct](CODE_OF_CONDUCT.md) | How we treat each other |
+
+## Roadmap
+
+These are directions, not promises, and there are no dates. Tell us what
+matters to your garage by opening an issue.
+
+- **Accessibility.** Close the gaps listed in
+  [ACCESSIBILITY.md](ACCESSIBILITY.md#known-gaps), starting with a keyboard
+  way to move jobs on the board and a "skip to content" link.
+- **Translations.** The screens are in English only. Make them translatable,
+  including right-to-left languages.
+- **A hosted demo**, reset regularly, so people can try it without Docker.
+- **Automated checks** on every pull request: tests, code style and basic
+  accessibility.
+
+## Contributing
+
+Help is welcome, from garages as much as from developers. Telling us how
+your workshop does things is as useful as code. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md), and please follow the
+[Code of conduct](CODE_OF_CONDUCT.md).
+
+## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Support
+
+- **A question or a bug:** open an
+  [issue](https://github.com/jamalnasir/garage-management-system/issues).
+  Do not include real customer data.
+- **A security problem:** do not open an issue. Follow
+  [SECURITY.md](SECURITY.md).
+- **An accessibility problem:** see
+  [ACCESSIBILITY.md](ACCESSIBILITY.md#reporting-a-problem).
+
+The project is run by volunteers. There is no paid support and no guaranteed
+reply time.
